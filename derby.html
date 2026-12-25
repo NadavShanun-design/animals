@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critter Derby — Geodo</title>
+<link rel="icon" href="assets/geodo-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=4">
+</head>
+<body class="derby-page">
+  <div class="derby">
+    <header class="derby-head">
+      <a class="derby-back" href="index.html">← Channel Critters</a>
+      <div class="derby-brand">
+        <div class="hub-logo"><img src="assets/geodo-logo.png" alt="Geo"></div>
+        <div>
+          <h1>Critter Derby</h1>
+          <p class="derby-lede">All six channel critters race to the finish. Pick a favorite, then watch the lanes.</p>
+        </div>
+      </div>
+      <p class="derby-fun" role="note">This race is just for fun. Results are not campaign performance data.</p>
+    </header>
+
+    <section class="derby-panel" aria-labelledby="pick-title">
+      <h2 id="pick-title">Pick a favorite</h2>
+      <p class="derby-hint" id="pick-hint">Pick a favorite, then start the race.</p>
+      <div class="derby-picker" id="picker" role="radiogroup" aria-labelledby="pick-title"></div>
+    </section>
+
+    <section class="derby-panel" aria-labelledby="track-title">
+      <div class="derby-track-head">
+        <h2 id="track-title">The track</h2>
+        <p class="derby-seed">Seed <code id="seed-value"></code></p>
+      </div>
+      <p class="derby-hint" id="seed-note"></p>
+      <div class="derby-track" id="track">
+        <div class="derby-countdown" id="countdown" hidden></div>
+      </div>
+    </section>
+
+    <div class="derby-actions">
+      <button type="button" class="derby-btn derby-btn-primary" id="start" disabled>Start race</button>
+      <button type="button" class="derby-btn" id="again" disabled>Race again</button>
+      <button type="button" class="derby-btn" id="replay" disabled>Replay</button>
+      <button type="button" class="derby-btn" id="copy">Copy link</button>
+    </div>
+    <p class="derby-hint" id="copy-status"></p>
+
+    <section class="derby-panel derby-podium" id="podium" hidden aria-labelledby="podium-title">
+      <h2 id="podium-title">Podium</h2>
+      <ol class="derby-podium-list" id="podium-list"></ol>
+      <p class="derby-pick-result" id="pick-result"></p>
+    </section>
+
+    <section class="derby-panel" aria-labelledby="tally-title">
+      <div class="derby-track-head">
+        <h2 id="tally-title">Win tally</h2>
+        <button type="button" class="derby-btn derby-btn-small" id="reset">Reset tally</button>
+      </div>
+      <div class="derby-tally" id="tally"></div>
+      <p class="derby-hint" id="tally-note"></p>
+    </section>
+
+    <div class="derby-live" id="live" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="critters.js?v=2"></script>
+  <script src="derby.js?v=4"></script>
+</body>
+</html>

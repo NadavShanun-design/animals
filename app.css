@@ -158,3 +158,98 @@ a{color:inherit;text-decoration:none}
 @keyframes c-armWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
 
 @media (prefers-reduced-motion:reduce){.critter *,.critter-hop{animation:none!important}}
+
+/* ═══════════ CRITTER DERBY ═══════════ */
+body.derby-page{height:auto;min-height:100%;background:var(--bg)}
+.derby{max-width:920px;margin:0 auto;padding:28px 20px 48px}
+.derby-head{margin-bottom:18px}
+.derby-back{display:inline-block;font-size:13px;font-weight:650;color:var(--ink-2);margin-bottom:14px}
+.derby-back:hover{color:var(--ink)}
+.derby-back:focus-visible,.derby-btn:focus-visible,.derby-pick:focus-within{outline:2px solid #101113;outline-offset:3px}
+.derby-brand{display:flex;align-items:center;gap:14px}
+.derby-page .hub-logo{width:42px;height:42px;border-radius:11px;overflow:hidden;background:#fff;box-shadow:var(--shadow);flex-shrink:0}
+.derby-page .hub-logo img{width:100%;height:100%;object-fit:contain}
+.derby h1{font-size:28px;font-weight:850;letter-spacing:-.03em}
+.derby-lede{color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-top:4px}
+.derby-fun{margin-top:14px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--border);
+  font-size:13px;font-weight:650;color:var(--ink-2);line-height:1.45}
+.derby-panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 16px 18px;
+  box-shadow:var(--shadow);margin-top:14px}
+.derby h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.derby-hint{font-size:12.5px;color:var(--ink-3);line-height:1.45;margin-top:6px}
+.derby-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.derby-pick{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;
+  padding:10px 10px 10px 12px;cursor:pointer;background:#fafafa;min-width:0}
+.derby-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.derby-pick:has(input:checked){border-color:#101113;background:#fff;box-shadow:var(--shadow)}
+.derby-pick:has(input:disabled){opacity:.7;cursor:default}
+.derby-pick-accent{width:6px;align-self:stretch;border-radius:99px;flex-shrink:0}
+.derby-pick-art{width:54px;height:42px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.derby-pick-art .critter{width:54px;pointer-events:none}
+.derby-pick-text{min-width:0}
+.derby-pick-text b{display:block;font-size:13px;font-weight:750;line-height:1.25}
+.derby-pick-text span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.derby-track-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.derby-seed{font-size:12.5px;color:var(--ink-2)}
+.derby-seed code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+  background:#f3f4f6;border-radius:6px;padding:2px 7px;color:var(--ink)}
+.derby-track{position:relative;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.derby-lane{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center}
+.derby-lane.is-pick .derby-lane-name{font-weight:800}
+.derby-lane-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.derby-lane-num{width:18px;font-size:11px;font-weight:800;color:var(--ink-3)}
+.derby-lane-accent{width:6px;height:18px;border-radius:99px;flex-shrink:0}
+.derby-lane-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.derby-lane-track{position:relative;height:58px;border-radius:10px;background:linear-gradient(180deg,#f7f7f8,#eef0f2);
+  border:1px solid var(--border);overflow:hidden}
+.derby-runner{position:absolute;left:0;bottom:2px;width:62px;will-change:transform}
+.derby-runner .critter{width:100%;cursor:default;pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(17,24,39,.22))}
+.derby-finish{position:absolute;top:0;right:0;bottom:0;width:10px;
+  background:repeating-linear-gradient(180deg,#101113 0 6px,#fff 6px 12px)}
+.derby-countdown{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.72);font-size:64px;font-weight:900;letter-spacing:-.04em;z-index:3;border-radius:12px}
+.derby-countdown[hidden]{display:none}
+.derby-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.derby-btn{appearance:none;border:1px solid var(--border);background:#fff;color:var(--ink);font:inherit;
+  font-size:13.5px;font-weight:750;padding:9px 14px;border-radius:10px;cursor:pointer}
+.derby-btn:hover:not(:disabled){border-color:#cfd2d7}
+.derby-btn:disabled{opacity:.45;cursor:not-allowed}
+.derby-btn-primary{background:#101113;border-color:#101113;color:#fff}
+.derby-btn-small{padding:6px 10px;font-size:12.5px}
+.derby-podium-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.derby-podium-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;
+  border:1px solid var(--border);border-radius:12px;padding:12px 8px;background:#fafafa}
+.derby-podium-item.place-1{background:#fff;border-color:#101113}
+.derby-podium-place{font-size:12px;font-weight:800;color:var(--ink-3)}
+.derby-podium-art{width:72px;height:56px;display:flex;align-items:flex-end;justify-content:center}
+.derby-podium-art .critter{width:72px;pointer-events:none}
+.derby-podium-item b{font-size:13px}
+.derby-podium-item span:last-child{font-size:11.5px;color:var(--ink-3)}
+.derby-pick-result{margin-top:12px;font-size:14px;font-weight:700}
+.derby-tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.derby-tally-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.derby-tally-name{flex:1;font-size:13px;font-weight:700}
+.derby-tally-count{font-size:13px;font-weight:800}
+.derby-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:720px){
+  .derby{padding:20px 14px 40px}
+  .derby h1{font-size:24px}
+  .derby-picker{grid-template-columns:1fr 1fr}
+  .derby-podium-list,.derby-tally{grid-template-columns:1fr}
+  .derby-lane{grid-template-columns:1fr;gap:4px}
+  .derby-lane-meta{padding:0 2px}
+  .derby-lane-name{overflow:visible;text-overflow:clip}
+  .derby-lane-track{height:52px}
+  .derby-runner{width:54px}
+  .derby-countdown{font-size:48px}
+}
+@media (max-width:400px){
+  .derby-picker{grid-template-columns:1fr}
+  .derby-brand{align-items:flex-start}
+  .derby-actions .derby-btn{flex:1 1 calc(50% - 8px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .derby-countdown{font-size:28px}
+}
